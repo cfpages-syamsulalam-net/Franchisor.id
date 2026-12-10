@@ -1,0 +1,302 @@
+{
+  "site": "https://franchisor.id",
+  "generated": "2026-12-10",
+  "items": [
+    {
+      "url": "/category/anak-balita/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/hiburan-hobi/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/jasa-layanan/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/kesehatan-kecantikan/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/lainnya/",
+      "score": 66,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/makanan-minuman/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/otomotif/",
+      "score": 66,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/pendidikan-kursus-pelatihan/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/perhotelan-travel/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/properti-furniture/",
+      "score": 66,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/retail-minimarket/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/category/teknologi-digital/",
+      "score": 70,
+      "verdict": "FIX-FIRST",
+      "failing": [
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/elementor-hf/footer-post-waralaba/",
+      "score": 52,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description",
+        "structured_data"
+      ]
+    },
+    {
+      "url": "/elementor-hf/footer/",
+      "score": 52,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description",
+        "structured_data"
+      ]
+    },
+    {
+      "url": "/elementor-hf/header/",
+      "score": 52,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description",
+        "structured_data"
+      ]
+    },
+    {
+      "url": "/elementor-hf/sidebar-left-post-waralaba/",
+      "score": 52,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description",
+        "structured_data"
+      ]
+    },
+    {
+      "url": "/elementor-hf/sidebar-right-post-waralaba/",
+      "score": 52,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "word_count",
+        "title",
+        "meta_description",
+        "structured_data"
+      ]
+    },
+    {
+      "url": "/panduan-lengkap-izin-waralaba-di-indonesia-syarat-proses-dan-manfaatnya-untuk-bisnis-anda",
+      "score": 62,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "title",
+        "images_alt"
+      ]
+    },
+    {
+      "url": "/peluang-franchise-terbaik-di-indonesia-cara-memilih-keuntungan-dan-contoh-bisnis-menguntungkan",
+      "score": 62,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "title",
+        "images_alt"
+      ]
+    },
+    {
+      "url": "/register/",
+      "score": 74,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "word_count",
+        "structured_data"
+      ]
+    },
+    {
+      "url": "/templates/detail-franchise-tpl",
+      "score": 62,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "title",
+        "meta_description"
+      ]
+    },
+    {
+      "url": "/templates/peluang-usaha-tpl",
+      "score": 68,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth"
+      ]
+    },
+    {
+      "url": "/waralaba-franchise-peluang-bisnis-siap-jalan-dengan-potensi-keuntungan-menjanjikan",
+      "score": 62,
+      "verdict": "NOT-INDEXABLE",
+      "failing": [
+        "canonical",
+        "sitemap",
+        "indegree",
+        "click_depth",
+        "title",
+        "images_alt"
+      ]
+    }
+  ]
+}
