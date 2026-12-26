@@ -18,7 +18,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-IGNORED_DIRS = {".git", ".github", "node_modules", "vendor", "dist", "build"}
+IGNORED_DIRS = {".git", ".github", "node_modules", "vendor", "dist", "build", "templates"}
 MAX_FILE_BYTES = 8 * 1024 * 1024
 BRAND_SEP = " - "
 TITLE_MAX = 60

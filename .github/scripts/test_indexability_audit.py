@@ -184,5 +184,14 @@ class GraphAndEvalTest(unittest.TestCase):
         self.assertNotIn(b"\r", raw)
 
 
+class TemplatesAreNeverPages(unittest.TestCase):
+    def test_templates_are_ignored(self):
+        # Templates hold placeholders such as {SLUG}; rewriting them breaks every generated page.
+        import index_fix
+        import indexability_audit
+        self.assertIn("templates", index_fix.IGNORED_DIRS)
+        self.assertIn("templates", indexability_audit.IGNORED_DIRS)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

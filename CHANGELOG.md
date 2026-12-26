@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — Account email, roles and the site build
+
+- Changing the account email now requires an address already verified on the sign-in account.
+- Email-based role grants apply only to verified addresses.
+- Restored the listing templates the automated index fix had rewritten (this also stopped the build); the fix and audit scripts now skip `templates/`.
+
 ## 2026-10-08 — Top Red Navbar Contrast, Icon-Only Badges, Save Button Overhaul & FA Visual Cues
 
 - **Top Red Header Navbar & "Hubungi Kami" Contrast Fix (ST-15, ST-16):**
