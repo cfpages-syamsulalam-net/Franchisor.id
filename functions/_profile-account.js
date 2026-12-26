@@ -186,10 +186,10 @@ export async function deleteAccount(env, db, actor, data) {
   });
 }
 
-export async function updateAccount(env, db, actor, data) {
+export async function updateAccount(env, db, actor, data, clerkClient) {
   const nextEmail = data.email.toLowerCase();
   const currentEmail = (actor.primary_email || getPrimaryEmail(actor.clerk_user) || "").toLowerCase();
-  const clerk = createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
+  const clerk = clerkClient || createClerkClient({ secretKey: env.CLERK_SECRET_KEY });
   const nameParts = splitDisplayName(data.display_name);
 
   // Check D1 **before** touching Clerk, and before Clerk is even called, because the two systems have separate
@@ -245,17 +245,37 @@ export async function updateAccount(env, db, actor, data) {
     }
   }
 
+  // Only an address this person has already proven may become the account address. Clerk's backend "replace" call
+  // marks any address verified without a code, which would hand anyone an unclaimed address, including one a role
+  // grant is waiting on. So the address must already be verified on their Clerk user; we only make it primary.
+  let proven = null;
+  let previousEmailId = null;
+  if (emailChanging) {
+    const current = await clerk.users.getUser(actor.clerk_user_id);
+    previousEmailId = current.primaryEmailAddressId || null;
+    proven = (current.emailAddresses || []).find(
+      (item) => String(item.emailAddress || "").toLowerCase() === nextEmail && item.verification?.status === "verified"
+    );
+    if (!proven) {
+      return jsonResponse(
+        {
+          success: false,
+          error: "EMAIL_NOT_VERIFIED",
+          message:
+            "Email baru belum terbukti milik Anda, jadi email akun belum diubah. Masuk memakai email tersebut, atau hubungi tim kami lewat halaman https://franchisee.id/kontak/.",
+        },
+        { status: 409 }
+      );
+    }
+  }
+
   let clerkUser = await clerk.users.updateUser(actor.clerk_user_id, {
     firstName: nameParts.firstName,
     lastName: nameParts.lastName,
   });
 
   if (emailChanging) {
-    if (typeof clerk.users.replaceUserEmailAddress !== "function") {
-      throw new Error("Perubahan email belum tersedia. Coba ubah nama terlebih dahulu, atau hubungi tim kami.");
-    }
-    await clerk.users.replaceUserEmailAddress(actor.clerk_user_id, { emailAddress: nextEmail });
-    clerkUser = await clerk.users.getUser(actor.clerk_user_id);
+    clerkUser = await clerk.users.updateUser(actor.clerk_user_id, { primaryEmailAddressID: proven.id });
   }
 
   // Account identity edits apply immediately. A published brand's PIC and contact
@@ -326,7 +346,7 @@ export async function updateAccount(env, db, actor, data) {
     // address at once, where `0044`'s unique index is what finally decides. Clerk already holds the new address
     // by now, so put it back rather than leave the two systems disagreeing about who this person is.
     if (emailChanging && isUniqueEmailViolation(error)) {
-      const restored = await restoreClerkEmail(clerk, actor.clerk_user_id, currentEmail);
+      const restored = await restoreClerkEmail(clerk, actor.clerk_user_id, previousEmailId);
       return jsonResponse(
         {
           success: false,
@@ -383,10 +403,10 @@ function isUniqueEmailViolation(error) {
  * acceptable: the address is the one D1 still holds, so the two systems agree, and the response tells the person
  * to contact support if the rollback itself failed.
  */
-async function restoreClerkEmail(clerk, clerkUserId, email) {
+async function restoreClerkEmail(clerk, clerkUserId, previousEmailId) {
   try {
-    if (!email || typeof clerk.users.replaceUserEmailAddress !== "function") return false;
-    await clerk.users.replaceUserEmailAddress(clerkUserId, { emailAddress: email });
+    if (!previousEmailId) return false;
+    await clerk.users.updateUser(clerkUserId, { primaryEmailAddressID: previousEmailId });
     return true;
   } catch (error) {
     return false;

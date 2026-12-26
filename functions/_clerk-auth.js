@@ -740,7 +740,7 @@ export async function upsertD1User(db, clerkUser, options = {}) {
       display_name: displayName,
       status: existing.blocked ? "blocked" : existing.status || "active",
     };
-    if (user.status === "active") await applyEmailRoleGrants(db, user);
+    if (user.status === "active") await applyEmailRoleGrants(db, user, verifiedEmails(clerkUser));
     return user;
   }
 
@@ -817,7 +817,7 @@ export async function upsertD1User(db, clerkUser, options = {}) {
       display_name: displayName,
       status: existingByEmail.blocked ? "blocked" : existingByEmail.status || "active",
     };
-    if (user.status === "active") await applyEmailRoleGrants(db, user);
+    if (user.status === "active") await applyEmailRoleGrants(db, user, verifiedEmails(clerkUser));
     return user;
   }
 
@@ -847,7 +847,7 @@ export async function upsertD1User(db, clerkUser, options = {}) {
     display_name: displayName,
     status: "active",
   };
-  await applyEmailRoleGrants(db, user);
+  await applyEmailRoleGrants(db, user, verifiedEmails(clerkUser));
   return user;
 }
 
@@ -877,9 +877,10 @@ async function ensureRole(db, userId, role) {
     .run();
 }
 
-async function applyEmailRoleGrants(db, user) {
+async function applyEmailRoleGrants(db, user, provenEmails) {
   const email = normalizeEmail(user.primary_email);
-  if (!email) return;
+  // A role follows an address only when the signing-in person has proven they own it.
+  if (!email || !provenEmails.includes(email)) return;
 
   const result = await db
     .prepare(
