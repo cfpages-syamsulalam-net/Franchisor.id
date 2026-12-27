@@ -1,3 +1,7 @@
+## 2026-12-27
+
+- `functions/_clerk-auth.js`: account status events written in the same millisecond are now ordered by write order, matching Franchisee.id (the two sites share one user table).
+
 # Changelog
 
 ## 2026-12-26 — Account email, roles and the site build

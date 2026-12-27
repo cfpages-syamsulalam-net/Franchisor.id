@@ -225,7 +225,7 @@ export async function getCurrentUserStatus(db, userId) {
   const row = await db
     .prepare(
       `SELECT status FROM user_status_events
-       WHERE user_id = ? ORDER BY effective_at DESC, recorded_at DESC LIMIT 1`
+       WHERE user_id = ? ORDER BY effective_at DESC, recorded_at DESC, rowid DESC LIMIT 1`
     )
     .bind(userId)
     .first();
@@ -264,7 +264,7 @@ export async function getCurrentMembership(db, userId) {
   const row = await db
     .prepare(
       `SELECT status FROM user_membership_events
-       WHERE user_id = ? ORDER BY effective_at DESC, recorded_at DESC LIMIT 1`
+       WHERE user_id = ? ORDER BY effective_at DESC, recorded_at DESC, rowid DESC LIMIT 1`
     )
     .bind(userId)
     .first();
